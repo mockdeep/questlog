@@ -6,6 +6,7 @@ class BulkTasksController < ApplicationController
   end
 
   def create
+    persist_current_user
     Task::BulkCreate.(**create_params.symbolize_keys)
     respond_to do |format|
       format.html { redirect_to "/tasks" }
