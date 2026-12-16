@@ -30,6 +30,7 @@ module Views
         javascript_include_tag("crash_site_onerror") if Rails.env.test?
         stylesheet_link_tag("application", media: "all")
         csrf_meta_tags
+        pwa_tags
         javascript_include_tag("application")
         meta(name: "viewport", content: VIEWPORT)
       end
@@ -122,6 +123,14 @@ module Views
 
       def row(&)
         div(class: "row", &)
+      end
+
+      def pwa_tags
+        link(rel: "manifest", href: pwa_manifest_path)
+        return unless Rails.configuration.x.service_worker
+
+        path = pwa_service_worker_path(format: :js)
+        meta(name: "service-worker", content: path)
       end
     end
   end

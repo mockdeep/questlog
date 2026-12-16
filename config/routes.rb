@@ -3,6 +3,9 @@
 Rails.application.routes.draw do
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 
+  get "manifest", to: "rails/pwa#manifest", as: :pwa_manifest, defaults: { format: :json }
+  get "service-worker", to: "rails/pwa#service_worker", as: :pwa_service_worker
+
   scope defaults: { format: :html }, format: false do
     root "pages#index"
 
