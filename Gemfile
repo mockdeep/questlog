@@ -34,6 +34,7 @@ gem "solid_queue"
 gem "stimulus-rails"
 gem "stripe"
 gem "turbo-rails"
+gem "web-push"
 
 group :development do
   gem "better_errors"

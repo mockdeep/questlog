@@ -29,6 +29,9 @@ Rails.application.configure do
   # Raise exceptions instead of rendering exception templates.
   config.action_dispatch.show_exceptions = :none
 
+  # Keep the service worker out of system specs. Specs that need it turn it on.
+  config.x.service_worker = false
+
   # Disable request forgery protection in test environment.
   config.action_controller.allow_forgery_protection = false
 

@@ -36,3 +36,6 @@ application.register("postpone", PostponeController);
 
 import HoneybadgerController from "./honeybadger_controller";
 application.register("honeybadger", HoneybadgerController);
+
+import PushNotificationsController from "./push_notifications_controller";
+application.register("push-notifications", PushNotificationsController);

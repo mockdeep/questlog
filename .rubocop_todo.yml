@@ -641,6 +641,11 @@ Style/MethodCalledOnDoEndBlock:
     - 'spec/requests/tasks/create_spec.rb'
     - 'spec/requests/tasks/update_spec.rb'
 
+# Offense count: 1
+Style/OneClassPerFile:
+  Exclude:
+    - 'config/initializers/phlex.rb'
+
 # Offense count: 7
 # This cop supports unsafe autocorrection (--autocorrect-all).
 # Configuration parameters: SafeForConstants.

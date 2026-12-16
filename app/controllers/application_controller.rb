@@ -48,6 +48,13 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def require_account
+    return unless current_user.guest?
+
+    session[:return_path] = request.get? ? request.fullpath : account_path
+    redirect_to(new_session_path)
+  end
+
   def return_or_redirect_to(fallback_path, options)
     redirect_to(session.delete(:return_path) || fallback_path, options)
   end

@@ -16,13 +16,4 @@ class AccountsController < ApplicationController
     reset_session
     redirect_to(root_path, notice: t(".success"))
   end
-
-  private
-
-  def require_account
-    return unless current_user.guest?
-
-    session[:return_path] = request.get? ? request.fullpath : account_path
-    redirect_to(new_session_path)
-  end
 end
