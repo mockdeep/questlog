@@ -20,7 +20,16 @@ module Views
           dd { user.customer_id ? "Paid" : "Free" }
         end
 
+        push_notification_toggle
         p { link_to("Delete account", remove_account_path) }
+      end
+
+      private
+
+      def push_notification_toggle
+        return unless PushSubscription.enabled?
+
+        render(Components::PushNotificationToggle.new)
       end
     end
   end

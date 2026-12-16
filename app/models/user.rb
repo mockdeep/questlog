@@ -13,6 +13,8 @@ class User < ApplicationRecord
 
   delegate :guest?, :email, to: :account
 
+  has_many(:push_subscriptions, dependent: :delete_all)
+
   def undone_and_pending_tasks
     tasks.undone.ordered.includes(:tags) + tasks.pending.includes(:tags)
   end
@@ -44,6 +46,14 @@ class User < ApplicationRecord
       else
         other_tag.update!(user: self)
       end
+    end
+  end
+
+  # Sends a push notification to each device the user turned notifications on
+  # for. `path` is the page to open when the notification is clicked.
+  def notify(title:, body:, path:)
+    push_subscriptions.each do |subscription|
+      PushNotificationJob.perform_later(subscription, title:, body:, path:)
     end
   end
 end
