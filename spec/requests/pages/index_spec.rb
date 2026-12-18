@@ -10,6 +10,25 @@ RSpec.describe PagesController, "#index" do
     expect(rendered).to have_css("#task", text: "wash the dishes")
   end
 
+  it "shows the timeframe the task is filed under" do
+    task = create(:task, timeframe: "week")
+    login_as(task.user)
+
+    get "/"
+
+    expect(rendered).to have_css("#task .timeframe", text: "This Week")
+  end
+
+  it "loads the test error hook only in test" do
+    allow(Rails.env).to receive(:test?).and_return(false)
+    login_as(create(:user))
+
+    get "/"
+
+    expect(rendered)
+      .to have_no_css("script[src*='crash_site_onerror']", visible: :all)
+  end
+
   it "says so when there is nothing to work on" do
     login_as(create(:user))
 
