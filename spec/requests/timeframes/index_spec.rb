@@ -55,6 +55,17 @@ RSpec.describe TimeframesController, "#index" do
       .to have_css("#today h2", text: "Today 6/60", normalize_ws: true)
   end
 
+  it "flags a timeframe that holds more than it can" do
+    user = create(:user)
+    stat_for(user, 1.hour, 1.week.ago)
+    create(:task, user:, timeframe: "today", estimate_seconds: 2.hours)
+    login_as(user)
+
+    get "/timeframes"
+
+    expect(rendered).to have_css("#today h2 .danger")
+  end
+
   it "leaves out a timeframe with nothing in it" do
     login_as(create(:user))
 

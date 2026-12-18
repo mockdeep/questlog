@@ -39,9 +39,16 @@ RSpec.describe FreeAccountsController, "#create" do
   context "when the account is invalid" do
     before(:each) do
       post "/tasks", params: { task: attributes_for(:task) }
-      fake_result = ActionResult.new(success: false, object: FreeAccount.new)
+      account = FreeAccount.new
+      account.errors.add(:email, :blank)
+      fake_result = ActionResult.new(success: false, object: account)
       expect(FreeAccount::Create).to receive(:call).and_return(fake_result)
       post "/free_accounts", params: { free_account: valid_attributes }
+    end
+
+    it "lists what went wrong" do
+      expect(rendered)
+        .to have_css(".error-messages li", text: "Email can't be blank")
     end
 
     it "flashes an error" do

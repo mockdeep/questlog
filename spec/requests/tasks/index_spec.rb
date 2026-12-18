@@ -46,6 +46,14 @@ RSpec.describe TasksController, "#index" do
     expect(rendered).to have_no_css("#pending-tasks tr[draggable]")
   end
 
+  it "marks a task that repeats" do
+    create(:task, user:, repeat_seconds: 1.day)
+
+    get "/tasks"
+
+    expect(rendered).to have_css("#current-tasks i[title='task repeats']")
+  end
+
   it "leaves the timeframe column out of the task rows" do
     create(:task, user:)
 
