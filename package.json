@@ -20,7 +20,7 @@
     "bootstrap": "3.4.1",
     "esbuild": "^0.28.2",
     "normalize.css": "^8.0.1",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "//": {
     "later -> @rails/ujs": "^6.0.0-alpha",
