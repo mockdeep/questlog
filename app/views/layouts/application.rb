@@ -129,9 +129,15 @@ module Views
         link(rel: "manifest", href: pwa_manifest_path)
         return unless Rails.configuration.x.service_worker
 
+        service_worker_tag
+        push_sync_tag
+      end
+
+      def service_worker_tag
+        return if current_user.guest?
+
         path = pwa_service_worker_path(format: :js)
         meta(name: "service-worker", content: path)
-        push_sync_tag
       end
 
       # Tells app/javascript/pwa/push_sync.ts who's logged in, so it can let
