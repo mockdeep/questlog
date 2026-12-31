@@ -28,8 +28,10 @@ RSpec.describe "service worker" do
   end
 
   def install_service_worker(url)
-    with_service_worker { visit(url) }
-    expect(page).to have_text("You're not logged in!")
+    with_service_worker do
+      visit(url)
+      system_login_as(create(:user))
+    end
     wait_for_service_worker
   end
 
